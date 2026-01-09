@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eldro Café | Fresh & Cozy</title>
+
+<style>
+:root{
+  --bg:#0b0f14;
+  --card:#11161d;
+  --border:rgba(255,255,255,.08);
+  --accent1:#ffcf33;
+  --accent2:#ff5a3c;
+  --muted:#a7b0bf;
+  font-family:Inter,system-ui,Arial;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#e7eef8;
+  line-height:1.6;
+}
+
+/* ---------- GLOBAL ---------- */
+section{
+  padding:60px 20px;
+  display:flex;
+  justify-content:center;
+}
+.container{
+  width:100%;
+  max-width:1000px;
+}
+h1,h2{margin:0 0 10px}
+p{color:var(--muted)}
+.btn{
+  display:inline-block;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  color:#081018;
+  padding:12px 18px;
+  border-radius:12px;
+  font-weight:700;
+  text-decoration:none;
+  margin-top:12px;
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+}
+.hero-box{
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:30px;
+  display:flex;
+  gap:24px;
+  flex-wrap:wrap;
+}
+.hero img{
+  width:260px;
+  border-radius:16px;
+  object-fit:cover;
+}
+
+/* ---------- CARDS ---------- */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  margin-top:20px;
+}
+.card{
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+}
+
+/* ---------- CONTACT ---------- */
+.contact-box{
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:24px;
+}
+
+/* ---------- NAV ---------- */
+nav{
+  position:fixed;
+  bottom:14px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(15,18,24,.85);
+  backdrop-filter:blur(8px);
+  padding:8px;
+  border-radius:999px;
+  display:flex;
+  gap:10px;
+  border:1px solid var(--border);
+}
+nav button{
+  background:none;
+  border:none;
+  color:var(--muted);
+  padding:10px 14px;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:600;
+}
+nav button.active{
+  background:linear-gradient(90deg,rgba(255,207,51,.15),rgba(255,90,60,.12));
+  color:#fff;
+}
+
+/* ---------- MOBILE ---------- */
+@media(max-width:600px){
+  .hero-box{text-align:center;justify-content:center}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-box">
+    <div>
+      <h1>Eldro Café</h1>
+      <p>Fresh food, cozy vibes, and great coffee in the heart of the city.</p>
+      <a class="btn" href="#contact">Visit Us</a>
+      <p style="font-size:14px">Open daily • 9 AM – 10 PM</p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800" alt="Cafe">
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2>About Us</h2>
+    <p>
+      Eldro Café is a cozy local café serving freshly brewed coffee,
+      delicious snacks, and comforting meals.  
+      Perfect place to relax, work, or catch up with friends.
+    </p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <h2>What We Serve</h2>
+
+    <div class="grid">
+      <div class="card">
+        <strong>Fresh Coffee</strong>
+        <p>Handcrafted coffee made from premium beans.</p>
+      </div>
+      <div class="card">
+        <strong>Snacks & Meals</strong>
+        <p>Light snacks and tasty meals for all tastes.</p>
+      </div>
+      <div class="card">
+        <strong>Comfort Space</strong>
+        <p>Peaceful environment with free Wi-Fi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container contact-box">
+    <h2>Contact Us</h2>
+    <p>Have a question or want to place an order?</p>
+
+    <p><strong>📍 Location:</strong> Kollam, Kerala</p>
+    <p><strong>📞 Phone:</strong> +91 7XXXXXXXXX</p>
+
+    <a class="btn" href="https://wa.me/917306973109" target="_blank">
+      WhatsApp Us
+    </a>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <button onclick="go('home')" class="active">Home</button>
+  <button onclick="go('about')">About</button>
+  <button onclick="go('services')">Menu</button>
+  <button onclick="go('contact')">Contact</button>
+</nav>
+
+<script>
+function go(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
